@@ -161,7 +161,17 @@ class SezonlukDizi : MainAPI() {
             data = mapOf("bid" to bid, "dil" to dil)
         ).parsedSafe<Kaynak>()?.takeIf { it.status == "success" }?.data ?: return
 
-        for (veri in alternatifler) {
+        val siraliAlternatifler = alternatifler.sortedBy {
+            when {
+                it.baslik.contains("Vidmoly", ignoreCase = true) -> 0
+                it.baslik.contains("Filemoon", ignoreCase = true) -> 1
+                it.baslik.contains("Pixel", ignoreCase = true) -> 2
+                else -> 3
+            }
+        }
+
+        for (veri in siraliAlternatifler) {
+        //for (veri in alternatifler) {
             val kaynakAdi = "$etiket - ${veri.baslik}"
             val src = app.post(
                 "${mainUrl}/ajax/dataEmbed22.asp",
