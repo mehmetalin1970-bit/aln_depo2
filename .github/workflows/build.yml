@@ -46,18 +46,27 @@ jobs:
         run: |
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
+      
       - name: Build Plugins
         working-directory: ${{ github.workspace }}/src
         run: |
           chmod +x gradlew
           ./gradlew make makePluginsJson
 
-          find . -path "*/build/*.cs3" -type f -exec cp {} ${{ github.workspace }}/builds/ \;
+          echo "JSON dosyaları:"
+          find . -type f -name "plugins*.json"
 
+          echo "CS3 dosyaları kopyalanıyor:"
+          find . -type f -name "*.cs3" -exec cp {} ${{ github.workspace }}/builds/ \;
+
+          echo "JSON kopyalanıyor:"
+          test -f build/plugins.json
           cp build/plugins.json ${{ github.workspace }}/builds/plugins.json
 
-          echo "Oluşturulan dosyalar:"
-          ls -lh ${{ github.workspace }}/builds/
+          echo "Kopyalama kontrolü:"
+          ls -lah ${{ github.workspace }}/builds/
+          test -s ${{ github.workspace }}/builds/plugins.json
+
 
 
       - name: Push builds
