@@ -485,7 +485,7 @@
             "BTcozum"
         ],
         "description": "SezonlukDizi - Guncel ve eski dizileri en iyi goruntu kalitesiyle izleyin",
-        "fileSize": 25963,
+        "fileSize": 26688,
         "repositoryUrl": "https://github.com/mehmetalin1970-bit/aln_depo2",
         "language": "tr",
         "tvTypes": [
@@ -493,7 +493,7 @@
         ],
         "iconUrl": "https://www.google.com/s2/favicons?domain=sezonlukdizi.cc&sz=%size%",
         "apiVersion": 1,
-        "fileHash": "sha256-e4e8f7b7041bc0bf303984bd36beed385c54837b9d6973c52f5766592a5b8337"
+        "fileHash": "sha256-f77b0a18f4c6cd6e001670eab4bab1c6baff0890b02a9f31ae873f18a3acfab1"
     },
     {
         "url": "https://raw.githubusercontent.com/mehmetalin1970-bit/aln_depo2/builds/SporTV.cs3",
