@@ -14,7 +14,6 @@ local.properties
 # local build/debug artifacts
 *.log
 errors-full.txt
-plugins*.json
 
 commit-msg*.txt
 scripts/site-checks/
