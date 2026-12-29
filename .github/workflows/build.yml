@@ -69,17 +69,20 @@ jobs:
 
 
 
+      
       - name: Push builds
         working-directory: ${{ github.workspace }}/builds
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add .
-          
+          git add -f *.cs3 plugins.json
+          git add -A
+
           if git diff --staged --quiet; then
-            echo "do not error if nothing to commit."
+            echo "Değişiklik yok."
             exit 0
           fi
-          
-          git commit --amend -m "Build ${{ github.sha }}"
-          git push --force
+
+          git commit -m "Build ${{ github.sha }}"
+          git push origin HEAD:builds
+
